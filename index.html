@@ -3,195 +3,562 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shutong Zheng | Homepage</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased leading-relaxed">
+  <title>Shutong Zheng (郑舒峒 / 鄭舒峒) | Academic Homepage</title>
 
-  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-bold text-lg text-gray-900 tracking-tight hover:text-blue-600 transition">
+  <!-- Primary metadata and Open Graph tags. -->
+  <meta name="description" content="Shutong Zheng (郑舒峒 / 鄭舒峒) — Undergraduate in the School of Computer Science and Engineering at Sun Yat-sen University. Research interests: Federated Learning, Graph Machine Learning, Reinforcement Learning, and Multi-Agent Systems.">
+  <meta name="keywords" content="Shutong Zheng, 郑舒峒, 鄭舒峒, Sun Yat-sen University, HKUST(GZ), Federated Learning, Graph Machine Learning, Reinforcement Learning, Multi-Agent Systems, AAAI, WSDM">
+  <meta name="author" content="Shutong Zheng">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shutong Zheng (郑舒峒 / 鄭舒峒) | Academic Homepage">
+  <meta property="og:description" content="SYSU CSE Undergrad. Research interests: Federated Learning, Graph ML, Multi-Agent Systems, and RL Robustness.">
+  <meta property="og:url" content="https://yodeesy.github.io/">
+  <meta property="og:image" content="https://yodeesy.github.io/assets/images/avatar.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Inline SVG monogram favicon. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300369f'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Trebuchet MS,Helvetica,sans-serif' font-size='28' font-weight='700'%3ESZ%3C/text%3E%3C/svg%3E">
+
+  <!-- Icon fonts. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+
+  <!-- Tailwind CSS runtime and theme extension. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              '"Trebuchet MS"',
+              'Helvetica',
+              '"Helvetica Neue"',
+              'Arial',
+              'sans-serif',
+            ],
+          },
+          colors: {
+            acad: {
+              navy: '#00369f',
+              blue: '#224b8d',
+              light: '#eff4ff',
+              teal: '#0f4c81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fff;
+      color: #2c3e50;
+    }
+
+    /* Active masthead navigation link state. */
+    .nav-link.active {
+      color: #00369f;
+      font-weight: 600;
+    }
+
+    /* Responsive two-column publication entry. */
+    .paper-box {
+      border-bottom: 1px solid #eef0f3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.15rem 0;
+    }
+
+    .paper-box:first-child {
+      padding-top: 0.25rem;
+    }
+
+    .paper-box:last-child {
+      border-bottom: 0;
+      padding-bottom: 0.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .paper-box {
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 1.25rem;
+      }
+    }
+
+    @media print {
+      header,
+      #mobile-menu {
+        display: none !important;
+      }
+
+      aside {
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-white text-slate-800 selection:bg-blue-100 selection:text-acad-navy">
+
+  <!-- Sticky top masthead navigation. -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <a href="#about-me" class="text-[17px] font-bold tracking-tight text-slate-900 hover:text-acad-navy transition">
         Shutong Zheng
       </a>
 
-      <div class="flex items-center space-x-5 text-sm font-medium text-gray-600">
-        <a href="#about" class="hover:text-blue-600 transition hidden sm:inline-block">About</a>
-        <a href="#publications" class="hover:text-blue-600 transition hidden sm:inline-block">Publications</a>
-        <a href="#experience" class="hover:text-blue-600 transition hidden sm:inline-block">Experience</a>
-        <a href="#education" class="hover:text-blue-600 transition hidden sm:inline-block">Education</a>
-        <a href="#service" class="hover:text-blue-600 transition hidden sm:inline-block">Service</a>
-        
-        <a href="CV_ShutongZheng.pdf" target="_blank" 
-           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-xs font-semibold shadow-sm transition">
+      <!-- Desktop navigation links. -->
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600" aria-label="Primary">
+        <a href="#about-me" class="nav-link hover:text-acad-navy transition">About Me</a>
+        <a href="#news" class="nav-link hover:text-acad-navy transition">News</a>
+        <a href="#publications" class="nav-link hover:text-acad-navy transition">Publications</a>
+        <a href="#experience" class="nav-link hover:text-acad-navy transition">Research</a>
+        <a href="#education" class="nav-link hover:text-acad-navy transition">Education</a>
+        <a href="#service" class="nav-link hover:text-acad-navy transition">Service</a>
+        <a href="CV_ShutongZheng.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-acad-navy/30 bg-acad-light/60 text-acad-navy hover:bg-acad-navy hover:text-white text-xs font-semibold transition">
           <i class="fa-regular fa-file-pdf"></i>
-          <span>Curriculum Vitae</span>
+          <span>CV</span>
         </a>
+      </nav>
+
+      <!-- Mobile header controls. -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <a href="CV_ShutongZheng.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-acad-navy/30 bg-acad-light/60 text-acad-navy text-xs font-semibold">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>CV</span>
+        </a>
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+                class="p-2 rounded-md text-slate-600 hover:text-acad-navy hover:bg-slate-100 transition">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
       </div>
     </div>
-  </nav>
 
-  <div class="max-w-4xl mx-auto px-6 py-10">
-    
-    <header class="flex flex-col sm:flex-row items-center sm:items-start gap-8 pb-10 border-b border-gray-200">
-      <img src="avatar.jpg" alt="Shutong Zheng" class="w-36 h-36 rounded-full object-cover shadow-md border-2 border-white shrink-0">
-      <div class="flex-1 text-center sm:text-left">
-        <h1 class="text-3xl font-bold text-gray-900">Shutong Zheng (郑舒峒)</h1>
-        <p class="text-gray-600 mt-2 font-medium">Undergraduate Researcher @ Sun Yat-sen University (SYSU)</p>
-        <p class="text-gray-600">Visiting Student / Research Assistant @ HKUST(GZ)</p>
-        
-        <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-4 text-sm text-gray-600">
-          <a href="mailto:zhengsht29@mail2.sysu.edu.cn" class="flex items-center gap-1.5 hover:text-blue-600 transition">
-            <i class="fa-solid fa-envelope"></i> zhengsht29@mail2.sysu.edu.cn
-          </a>
-          <a href="https://github.com/Yodeesy" target="_blank" class="flex items-center gap-1.5 hover:text-blue-600 transition">
-            <i class="fa-brands fa-github"></i> GitHub
-          </a>
-          <a href="https://scholar.google.com/citations?user=Oiq_tM4AAAAJ" target="_blank" class="flex items-center gap-1.5 hover:text-blue-600 transition">
-            <i class="fa-solid fa-graduation-cap"></i> Google Scholar
-          </a>
-          <a href="CV_ShutongZheng.pdf" target="_blank" class="flex items-center gap-1.5 text-blue-600 hover:underline transition font-medium">
-            <i class="fa-solid fa-file-pdf"></i> [Download CV]
-          </a>
-        </div>
-      </div>
-    </header>
+    <!-- Collapsible mobile navigation menu. -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1 text-sm font-medium text-slate-700 shadow-sm">
+      <a href="#about-me" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">About Me</a>
+      <a href="#news" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">News</a>
+      <a href="#publications" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">Publications</a>
+      <a href="#experience" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">Research Experience</a>
+      <a href="#education" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">Education</a>
+      <a href="#service" class="block px-3 py-2 rounded hover:bg-slate-50 hover:text-acad-navy">Academic Service</a>
+    </div>
+  </header>
 
-    <section id="about" class="py-8 border-b border-gray-200 scroll-mt-20">
-      <h2 class="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-        <i class="fa-solid fa-compass text-blue-600 text-base"></i> About & Research Interests
-      </h2>
-      <p class="text-gray-700 leading-relaxed">
-        I am currently a senior undergraduate student majoring in Information and Computing Science at Sun Yat-sen University (SYSU). I am also serving as a Research Assistant in AgenticFin Lab at HKUST(GZ).
-      </p>
-      <div class="mt-3 flex flex-wrap gap-2 text-sm">
-        <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-md font-medium">Reinforcement Learning (Robustness)</span>
-        <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-md font-medium">Federated Learning</span>
-        <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-md font-medium">Multi-Agent Systems</span>
-        <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-md font-medium">Distributed Optimization</span>
-      </div>
-    </section>
+  <!-- Main two-column page container. -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-11">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
 
-    <section id="publications" class="py-8 border-b border-gray-200 scroll-mt-20">
-      <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <i class="fa-solid fa-book-open text-blue-600 text-base"></i> Publications & Working Papers
-      </h2>
-      <div class="space-y-6">
-        
-        <!-- WSDM 2027 (Accepted / Findings) -->
-        <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="text-base font-semibold text-gray-900">
-              Structural Entropy-Driven Graph Diffusion Generation for One-Shot Federated Graph Learning
-            </h3>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">WSDM 2027 Findings</span>
+      <!-- Sticky author profile sidebar. -->
+      <aside class="w-full lg:w-64 lg:shrink-0 lg:sticky lg:top-24 pb-6 lg:pb-0 border-b lg:border-b-0 border-gray-200">
+        <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5 lg:gap-0">
+          <img src="assets/images/avatar.jpg" alt="Shutong Zheng"
+               class="w-24 h-24 sm:w-28 sm:h-28 lg:w-44 lg:h-44 rounded-full object-cover p-1 bg-white border border-gray-200 shadow-sm shrink-0">
+
+          <div class="lg:mt-4">
+            <h1 class="text-xl lg:text-[22px] font-bold text-slate-900 leading-tight tracking-tight">
+              Shutong Zheng
+              <span class="block sm:inline lg:block text-sm font-normal text-slate-500 mt-0.5 lg:mt-1">郑舒峒 / 鄭舒峒</span>
+            </h1>
+            <p class="text-[13.5px] text-slate-600 mt-2 leading-snug">
+              <strong class="font-medium text-slate-800">SYSU CSE</strong> Undergrad
+            </p>
           </div>
-          <p class="text-sm text-gray-600 mt-1">
-            <strong>Shutong Zheng*</strong>, Lele Fu*, Sheng Huang, Wei Yang Bryan Lim, and Chuan Chen
-          </p>
-          <p class="text-sm text-gray-600 mt-2">
-            Resolved the volume-structure mismatch in one-shot FGL via structural entropy-based client differentiation; developed SPIRE for server-side graph diffusion and pseudograph synthesis.
-          </p>
         </div>
 
-        <!-- AAAI 2027 Under Review -->
-        <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="text-base font-semibold text-gray-900">
-              Rethinking One-Shot Federated Graph Learning: Training-Free Statistical Estimation
-            </h3>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">AAAI 2027 Under Review</span>
+        <!-- Contact and academic profile links. -->
+        <ul class="mt-5 flex flex-wrap lg:flex-col gap-x-5 gap-y-2.5 text-[13.5px] text-slate-600">
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-location-dot w-4 text-center text-slate-400"></i>
+            <span>Guangzhou, China</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-building-columns w-4 text-center text-slate-400"></i>
+            <span>Sun Yat-sen University</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-envelope w-4 text-center text-slate-500"></i>
+            <a href="mailto:zhengsht29@mail2.sysu.edu.cn" class="hover:text-acad-navy hover:underline transition break-all">
+              zhengsht29@mail2.sysu.edu.cn
+            </a>
+            <button id="copy-email-btn" type="button" title="Copy email address"
+                    class="text-slate-400 hover:text-acad-navy transition text-xs shrink-0" aria-label="Copy email address">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="ai ai-google-scholar w-4 text-center text-slate-500 text-base"></i>
+            <a href="https://scholar.google.com/citations?user=Oiq_tM4AAAAJ" target="_blank" rel="noopener noreferrer"
+               class="hover:text-acad-navy hover:underline transition">
+              Google Scholar
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="fa-brands fa-github w-4 text-center text-slate-500 text-sm"></i>
+            <a href="https://github.com/Yodeesy" target="_blank" rel="noopener noreferrer"
+               class="hover:text-acad-navy hover:underline transition">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main academic content column. -->
+      <main class="flex-1 min-w-0 space-y-10">
+
+        <!-- About section. -->
+        <section id="about-me" class="scroll-mt-20">
+          <div class="space-y-3.5 text-[15px] leading-7 text-slate-700">
+            <p>
+              I am a senior undergraduate majoring in Information and Computing Science at the School of Computer Science and Engineering, Sun Yat-sen University. Previously, I worked as an undergraduate researcher at InPlusLab, Sun Yat-sen University, under the supervision of Prof. Chuan Chen, and later served as a Research Assistant at AgenticFin Lab, The Hong Kong University of Science and Technology (Guangzhou), advised by Prof. Sijia Chen.
+            </p>
+            <p>
+              My research interests lie in federated learning, graph machine learning, reinforcement learning robustness, and distributed optimization, focusing on efficient and resilient learning under non-IID and adversarial conditions. Looking ahead, I aim to explore multi-agent systems—specifically investigating how agents can achieve efficient collaboration and maintain trustworthiness in complex and highly heterogeneous environments.
+            </p>
           </div>
-          <p class="text-sm text-gray-600 mt-1">
-            <strong>Shutong Zheng</strong> and Sijia Chen
-          </p>
-          <p class="text-sm text-gray-600 mt-2">
-            Identified representation misalignment from local GNN training under extreme non-IID graphs; proposed SPEAR, a training-free framework computing topology-smoothed prototypes with adaptive shrinkage aggregation.
-          </p>
-        </div>
+        </section>
 
-        <!-- ICLR 2027 Under Review -->
-        <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="text-base font-semibold text-gray-900">
-              When to Intervene? State-Aware Sparse Manipulation in Federated Reinforcement Learning
-            </h3>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">ICLR 2027 Under Review</span>
+        <!-- News timeline section. -->
+        <section id="news" class="scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 pb-2 mb-4 border-b border-gray-200 flex items-center gap-2.5">
+            <i class="fa-regular fa-newspaper text-acad-navy text-base"></i>
+            <span>News</span>
+          </h2>
+
+          <ul class="space-y-2.5 text-[14.5px] leading-relaxed text-slate-700">
+            <li class="flex items-baseline gap-3">
+              <span class="text-xs font-semibold text-acad-navy bg-acad-light px-2 py-0.5 rounded shrink-0">2026.12</span>
+              <span>
+                My paper, <strong class="font-bold text-slate-900">Rethinking One-Shot Federated Graph Learning: Training-Free Statistical Estimation</strong>, was accepted to AAAI 2027.
+              </span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">2026.11</span>
+              <span>
+                My paper, <strong class="font-bold text-slate-900">Structural Entropy-Driven Graph Diffusion Generation for One-Shot Federated Graph Learning</strong>, was accepted to WSDM 2027 Findings.
+              </span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">2026.07</span>
+              <span>
+                Joined AgenticFin Lab at HKUST(GZ) as a Research Assistant, advised by Prof. Sijia Chen.
+              </span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">2024.11</span>
+              <span>
+                Joined InPlusLab at Sun Yat-sen University as an Undergraduate Researcher, advised by Prof. Chuan Chen.
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Publications and preprints in reverse chronological order. -->
+        <section id="publications" class="scroll-mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-2 mb-4 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2.5">
+              <i class="fa-solid fa-book-open text-acad-navy text-base"></i>
+              <span>Publications &amp; Preprints</span>
+            </h2>
+            <span class="text-xs text-slate-500 shrink-0">* Equal contribution</span>
           </div>
-          <p class="text-sm text-gray-600 mt-1">
-            <strong>Shutong Zheng</strong> and Sijia Chen
-          </p>
-          <p class="text-sm text-gray-600 mt-2">
-            Formalized intervention timing as a vulnerability dimension in FRL; developed V-BSA using policy-entropy gating and envelope-constrained behavioral steering to theoretically and empirically expose limits of robust aggregation.
-          </p>
-        </div>
 
-      </div>
-      <p class="text-xs text-gray-500 mt-4">* Equal contribution.</p>
-    </section>
+          <div>
+            <!-- Preprint: V-BSA. -->
+            <article class="paper-box">
+              <div class="sm:w-36 shrink-0 flex flex-row sm:flex-col items-center sm:items-start gap-2 sm:gap-1.5 pt-0.5">
+                <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold tracking-wide bg-slate-600 text-white">
+                  arXiv 2026
+                </span>
+                <span class="text-[11.5px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded">
+                  Preprint · V-BSA
+                </span>
+              </div>
 
-    <section id="experience" class="py-8 border-b border-gray-200 scroll-mt-20">
-      <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <i class="fa-solid fa-flask-vial text-blue-600 text-base"></i> Research Experience
-      </h2>
-      <div class="space-y-6">
-        
-        <div>
-          <div class="flex justify-between items-baseline">
-            <h3 class="font-semibold text-gray-900">The Hong Kong University of Science and Technology (Guangzhou)</h3>
-            <span class="text-xs text-gray-500">Jul. 2026 – Present</span>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-[15.5px] font-semibold leading-snug">
+                  <a href="https://arxiv.org/abs/2610.11523" target="_blank" rel="noopener noreferrer"
+                     class="text-acad-blue hover:text-acad-navy hover:underline underline-offset-2 transition">
+                    When to Intervene? State-Aware Sparse Manipulation in Federated Reinforcement Learning
+                  </a>
+                </h3>
+                <p class="text-[13.5px] text-slate-700 mt-1">
+                  <strong class="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2">Shutong Zheng</strong> and Sijia Chen
+                </p>
+                <p class="text-[13px] text-slate-500 italic mt-0.5">
+                  arXiv preprint arXiv:2610.11523, 2026.
+                </p>
+                <p class="text-[13.5px] text-slate-600 mt-2 leading-relaxed">
+                  Formalized intervention timing along rollouts as a critical vulnerability dimension in FRL; developed <strong>V-BSA</strong> using policy-entropy gating and envelope-constrained behavioral steering to expose limits of robust aggregation.
+                </p>
+              </div>
+            </article>
+
+            <!-- AAAI 2027: SPEAR. -->
+            <article class="paper-box">
+              <div class="sm:w-36 shrink-0 flex flex-row sm:flex-col items-center sm:items-start gap-2 sm:gap-1.5 pt-0.5">
+                <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold tracking-wide bg-acad-navy text-white shadow-sm">
+                  AAAI 2027
+                </span>
+                <span class="text-[11.5px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded">
+                  Accepted · SPEAR
+                </span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <h3 class="text-[15.5px] font-semibold leading-snug">
+                  <a href="https://arxiv.org/abs/2609.06154" target="_blank" rel="noopener noreferrer"
+                     class="text-acad-blue hover:text-acad-navy hover:underline underline-offset-2 transition">
+                    Rethinking One-Shot Federated Graph Learning: Training-Free Statistical Estimation
+                  </a>
+                </h3>
+                <p class="text-[13.5px] text-slate-700 mt-1">
+                  <strong class="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2">Shutong Zheng</strong> and Sijia Chen
+                </p>
+                <p class="text-[13px] text-slate-500 italic mt-0.5">
+                  Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027.
+                </p>
+                <p class="text-[13.5px] text-slate-600 mt-2 leading-relaxed">
+                  Identified representation misalignment induced by local GNN training under extreme non-IID graphs; proposed <strong>SPEAR</strong>, a training-free framework computing topology-smoothed prototypes with adaptive shrinkage aggregation.
+                </p>
+              </div>
+            </article>
+
+            <!-- WSDM 2027 Findings: SPIRE. -->
+            <article class="paper-box">
+              <div class="sm:w-36 shrink-0 flex flex-row sm:flex-col items-center sm:items-start gap-2 sm:gap-1.5 pt-0.5">
+                <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold tracking-wide bg-acad-teal text-white shadow-sm">
+                  WSDM 2027
+                </span>
+                <span class="text-[11.5px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded">
+                  Findings · SPIRE
+                </span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <h3 class="text-[15.5px] font-semibold leading-snug">
+                  <a href="https://arxiv.org/abs/2609.06499" target="_blank" rel="noopener noreferrer"
+                     class="text-acad-blue hover:text-acad-navy hover:underline underline-offset-2 transition">
+                    Structural Entropy-Driven Graph Diffusion Generation for One-Shot Federated Graph Learning
+                  </a>
+                </h3>
+                <p class="text-[13.5px] text-slate-700 mt-1">
+                  <strong class="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2">Shutong Zheng*</strong>, Lele Fu*, Sheng Huang, Wei Yang Bryan Lim, and Chuan Chen
+                </p>
+                <p class="text-[13px] text-slate-500 italic mt-0.5">
+                  Findings of the ACM International Conference on Web Search and Data Mining (WSDM Findings), 2027.
+                </p>
+                <p class="text-[13.5px] text-slate-600 mt-2 leading-relaxed">
+                  Resolved the volume–structure mismatch in one-shot federated graph learning (FGL) via structural entropy-based client differentiation; developed <strong>SPIRE</strong> for server-side graph diffusion and pseudograph synthesis.
+                </p>
+              </div>
+            </article>
           </div>
-          <p class="text-sm text-gray-600 italic">Research Assistant, AgenticFin Lab (Advisor: Prof. Sijia Chen)</p>
-          <p class="text-sm text-gray-600 mt-1">
-            Focus on robustness and policy stability in federated reinforcement learning (FRL) under imperfect environments, with an active extension toward agentic RL and cooperative decision-making.
-          </p>
-        </div>
+        </section>
 
-        <div>
-          <div class="flex justify-between items-baseline">
-            <h3 class="font-semibold text-gray-900">Sun Yat-sen University (SYSU)</h3>
-            <span class="text-xs text-gray-500">Nov. 2024 – Jun. 2026</span>
+        <!-- Research experience section. -->
+        <section id="experience" class="scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 pb-2 mb-5 border-b border-gray-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-flask text-acad-navy text-base"></i>
+            <span>Research Experience</span>
+          </h2>
+
+          <div class="space-y-5">
+            <div class="flex items-center gap-3.5 pl-4 border-l-2 border-acad-navy/30">
+              <img src="assets/images/logos/hkustgz.jpg" alt="HKUST(GZ) Logo" loading="lazy"
+                   class="w-11 h-11 object-contain shrink-0 bg-white">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+                  <h3 class="text-[15.5px] font-bold text-slate-900">
+                    The Hong Kong University of Science and Technology (Guangzhou)
+                  </h3>
+                  <span class="text-xs text-slate-500 shrink-0">Jul. 2026 – Nov. 2026</span>
+                </div>
+                <p class="text-[13.5px] text-slate-600 italic mt-0.5">
+                  Research Assistant, AgenticFin Lab (Advisor: Prof. Sijia Chen)
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 pl-4 border-l-2 border-slate-200">
+              <img src="assets/images/logos/sysu.jpg" alt="Sun Yat-sen University Logo" loading="lazy"
+                   class="w-11 h-11 object-contain shrink-0 bg-white">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+                  <h3 class="text-[15.5px] font-bold text-slate-900">
+                    Sun Yat-sen University
+                  </h3>
+                  <span class="text-xs text-slate-500 shrink-0">Nov. 2024 – Jun. 2026</span>
+                </div>
+                <p class="text-[13.5px] text-slate-600 italic mt-0.5">
+                  Undergraduate Researcher, InPlusLab (Advisor: Prof. Chuan Chen)
+                </p>
+              </div>
+            </div>
           </div>
-          <p class="text-sm text-gray-600 italic">Undergraduate Researcher, InPlusLab (Advisor: Prof. Chuan Chen)</p>
-          <p class="text-sm text-gray-600 mt-1">
-            Focused on federated learning and graph neural networks, primarily investigating optimization paradigms for communication-efficient one-shot federated graph learning (One-Shot FGL).
-          </p>
-        </div>
+        </section>
 
-      </div>
-    </section>
+        <!-- Education section. -->
+        <section id="education" class="scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 pb-2 mb-4 border-b border-gray-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-graduation-cap text-acad-navy text-base"></i>
+            <span>Education</span>
+          </h2>
 
-    <section id="education" class="py-8 border-b border-gray-200 scroll-mt-20">
-      <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-user-graduate text-blue-600 text-base"></i> Education
-      </h2>
-      <div>
-        <div class="flex justify-between items-baseline">
-          <h3 class="font-semibold text-gray-900">Sun Yat-sen University (SYSU)</h3>
-          <span class="text-xs text-gray-500">Sep. 2023 – Jun. 2027 (Expected)</span>
-        </div>
-        <p class="text-sm text-gray-600">
-          B.S. in Information and Computing Science, School of Computer Science and Engineering
-        </p>
-      </div>
-    </section>
+          <div class="flex items-center gap-3.5 pl-4 border-l-2 border-acad-navy/30">
+            <img src="assets/images/logos/sysu.jpg" alt="Sun Yat-sen University Logo" loading="lazy"
+                 class="w-11 h-11 object-contain shrink-0 bg-white">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+                <h3 class="text-[15.5px] font-bold text-slate-900">Sun Yat-sen University</h3>
+                <span class="text-xs text-slate-500 shrink-0">Sep. 2023 – Jun. 2027 (Expected)</span>
+              </div>
+              <p class="text-[14px] text-slate-600 mt-0.5">
+                B.S. in Information and Computing Science, School of Computer Science and Engineering
+              </p>
+            </div>
+          </div>
+        </section>
 
-    <section id="service" class="py-8 scroll-mt-20">
-      <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-clipboard-check text-blue-600 text-base"></i> Academic Service
-      </h2>
-      <ul class="list-disc list-inside text-sm text-gray-700 space-y-1.5">
-        <li>
-          <span class="font-semibold text-gray-900">Peer Reviewer:</span> <em>ACM Transactions on Knowledge Discovery from Data (TKDD)</em>
-        </li>
-      </ul>
-    </section>
+        <!-- Academic service section. -->
+        <section id="service" class="scroll-mt-20">
+          <h2 class="text-xl font-bold text-slate-900 pb-2 mb-4 border-b border-gray-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-landmark text-acad-navy text-base"></i>
+            <span>Academic Service</span>
+          </h2>
 
-    <footer class="pt-8 text-center text-xs text-gray-400 border-t border-gray-200">
-      &copy; 2026 Shutong Zheng. Hosted on GitHub Pages.
-    </footer>
+          <ul class="list-disc pl-5 text-[14.5px] text-slate-700 space-y-1.5">
+            <li>
+              <strong class="font-semibold text-slate-900">Peer Reviewer:</strong>
+              <em>ACM Transactions on Knowledge Discovery from Data (TKDD)</em>
+            </li>
+          </ul>
+        </section>
 
+        <footer class="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>&copy; 2026 Shutong Zheng. Hosted on GitHub Pages.</span>
+          <span>Last updated: Dec. 2026</span>
+        </footer>
+
+      </main>
+    </div>
   </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /** @const {string} Contact email copied by the sidebar action button. */
+      const CONTACT_EMAIL = 'zhengsht29@mail2.sysu.edu.cn';
+
+      /** @const {number} Vertical offset in pixels for scroll-spy activation. */
+      const SCROLL_SPY_OFFSET_PX = 120;
+
+      /** @const {number} Distance from document bottom to force last section active. */
+      const BOTTOM_THRESHOLD_PX = 24;
+
+      /**
+       * Wires up the mobile navigation drawer toggle and auto-close behavior.
+       */
+      function initMobileMenu() {
+        const toggleButton = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (!toggleButton || !mobileMenu) {
+          return;
+        }
+
+        toggleButton.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          toggleButton.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        for (const link of mobileMenu.querySelectorAll('a')) {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            toggleButton.setAttribute('aria-expanded', 'false');
+          });
+        }
+      }
+
+      /**
+       * Enables one-click email copying with brief visual confirmation.
+       */
+      function initEmailCopy() {
+        const copyButton = document.getElementById('copy-email-btn');
+        if (!copyButton || !navigator.clipboard) {
+          return;
+        }
+
+        copyButton.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            copyButton.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
+            window.setTimeout(() => {
+              copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
+            }, 1500);
+          } catch (unusedError) {
+            // Clipboard access may be blocked in non-secure contexts.
+          }
+        });
+      }
+
+      /**
+       * Highlights the desktop masthead navigation link matching the current viewport section.
+       */
+      function initScrollSpy() {
+        const sections = Array.from(document.querySelectorAll('main section[id]'));
+        const navLinks = Array.from(document.querySelectorAll('header nav .nav-link'));
+        if (sections.length === 0 || navLinks.length === 0) {
+          return;
+        }
+
+        /**
+         * Updates the active CSS class across desktop navigation links.
+         * @param {string} activeSectionId DOM id of the currently active section.
+         */
+        const setActiveNav = (activeSectionId) => {
+          for (const link of navLinks) {
+            link.classList.toggle(
+                'active', link.getAttribute('href') === `#${activeSectionId}`);
+          }
+        };
+
+        /**
+         * Resolves and activates the section corresponding to the current scroll position.
+         */
+        const updateActiveOnScroll = () => {
+          const scrollBottom = window.innerHeight + window.scrollY;
+          const documentHeight = document.documentElement.scrollHeight;
+          if (documentHeight - scrollBottom <= BOTTOM_THRESHOLD_PX) {
+            setActiveNav(sections[sections.length - 1].id);
+            return;
+          }
+
+          const triggerY = window.scrollY + SCROLL_SPY_OFFSET_PX;
+          let activeId = sections[0].id;
+          for (const section of sections) {
+            if (section.offsetTop <= triggerY) {
+              activeId = section.id;
+            }
+          }
+          setActiveNav(activeId);
+        };
+
+        window.addEventListener('scroll', updateActiveOnScroll, {passive: true});
+        updateActiveOnScroll();
+      }
+
+      initMobileMenu();
+      initEmailCopy();
+      initScrollSpy();
+    })();
+  </script>
 
 </body>
 </html>
